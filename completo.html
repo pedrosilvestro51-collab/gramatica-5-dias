@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio Gramática 5 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: ficha de treino animada, direta, de atleta para atleta
+   IDEA: planilha de treino (como a do Time Híbrido), só que de gramática: dias = treinos, blocos = séries
+   PICTURE: cabeçalho azul em faixa + sumário escuro com marca-texto lima; cada dia é um cartão de treino
+   COLOUR and TYPE: azul vivo dominante, verde-floresta escuro de apoio, lima como destaque; Anton nos títulos, Inter no texto
+   LAYOUT: coluna única de celular (máx. 760px), cartões empilhados, botões de vídeo grandes */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4f8,#0b1410);--card:light-dark(#ffffff,#13201a);--ink:light-dark(#10231a,#e8f1ec);--soft:light-dark(#4a5c53,#a9bdb2);
+--blue:#1aa3ef;--blue-d:light-dark(#0b6fb0,#5cc4ff);--forest:light-dark(#0f2a12,#0a1a0d);--lime:#d8f23b;--green:light-dark(#2e9d1f,#7ad65f);--line:light-dark(#dfe7e3,#24342c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 48px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 20px}
+.top .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.top .t1{font:22px/1.05 Anton,Impact,sans-serif;letter-spacing:.5px}
+.top .t1 b{display:block;font-size:34px;font-weight:400}
+.top .t2{font-weight:800;text-align:right;line-height:1.25}
+.top .t2 small{display:block;font-weight:600;opacity:.9}
+.sum{background:var(--forest);color:#fff;border-radius:22px;margin:18px 0;padding:22px 20px;box-shadow:0 10px 30px -18px #000}
+.sum .mk{display:inline-block;background:var(--lime);color:#0f2a12;font:28px/1.1 Anton,Impact,sans-serif;padding:2px 10px;margin:4px 0}
+.sum h1{font:44px/1 Anton,Impact,sans-serif;margin:2px 0 6px;font-weight:400}
+.sum .hint{color:var(--lime);font-weight:700;margin:6px 0 10px}
+.sum nav a{display:flex;gap:8px;align-items:baseline;color:#fff;text-decoration:none;font:19px/1.2 Anton,Impact,sans-serif;letter-spacing:.3px;padding:9px 0;min-height:44px}
+.sum nav a .dots{flex:1;border-bottom:2px dotted #ffffff66;transform:translateY(-4px)}
+.sum nav a:hover,.sum nav a:focus-visible{color:var(--lime);outline:none}
+.sum nav a .k{color:var(--lime)}
+.card{background:var(--card);border-radius:22px;padding:20px 18px;margin:18px 0;box-shadow:0 8px 26px -20px #0008}
+.card h2{font:26px/1.1 Anton,Impact,sans-serif;font-weight:400;margin:0 0 8px;color:var(--blue-d)}
+.prose{font-size:16px}
+.prose h3{font:21px/1.15 Anton,Impact,sans-serif;font-weight:400;color:var(--blue-d);margin:22px 0 8px;letter-spacing:.2px}
+.prose h4{font-size:16px;margin:16px 0 6px}
+.prose p,.prose li{margin:6px 0}.prose ul,.prose ol{padding-left:22px}
+.prose blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--lime);background:light-dark(#f5fbe0,#1b2a13);border-radius:0 10px 10px 0}
+.scroll{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:light-dark(#e6f4fd,#16303f);font-weight:700}
+tr:last-child td{border-bottom:0}
+.day{background:var(--card);border-radius:22px;margin:22px 0;overflow:hidden;box-shadow:0 10px 30px -22px #000a}
+.dhead{background:var(--blue);color:#fff;padding:18px 18px 16px;text-align:center}
+.dhead .dn{display:inline-block;background:var(--lime);color:#0f2a12;font:18px/1 Anton,Impact,sans-serif;padding:6px 12px;border-radius:999px;letter-spacing:.5px}
+.dhead h2{font:34px/1.05 Anton,Impact,sans-serif;font-weight:400;margin:10px 0 4px;text-wrap:balance}
+.dhead .cap{margin:0;font-weight:800;letter-spacing:.3px}
+.where{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 6px;color:var(--soft)}
+.where svg{width:26px;height:26px;flex:none;color:var(--blue-d);margin-top:2px}
+.where p{margin:0}.where b{color:var(--ink)}
+.sasrow{padding:8px 18px 0;display:flex}
+.blocos{list-style:none;margin:8px 0 0;padding:0 18px}
+.bloco{padding:16px 0;border-bottom:1px solid var(--line);text-align:center}
+.bloco h4{margin:0 0 6px;font:20px/1.1 Anton,Impact,sans-serif;font-weight:400;color:light-dark(#0f2a12,#d8f23b);letter-spacing:.4px}
+.bloco p{margin:0 auto 12px;max-width:560px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap;min-height:44px}
+.pill svg{width:22px;height:22px}
+.vid{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);border:2.5px solid var(--green);border-radius:16px;padding:7px 14px 7px 10px;min-height:48px;text-align:left;background:light-dark(#f4fbef,#132412);max-width:100%}
+.vid svg{width:30px;height:30px;flex:none;color:#e52d27}
+.vid b{display:block;font-size:14px;line-height:1.2;color:light-dark(#1e6d12,#9be381);text-transform:uppercase;letter-spacing:.2px}
+.vid small{display:block;font-size:13px;text-decoration:underline;color:var(--green)}
+.vid:hover,.vid:focus-visible{background:light-dark(#e3f6d7,#1b3418);outline:none;transform:translateY(-1px)}
+.vid.sas{color:var(--blue-d);border-color:var(--blue-d);background:light-dark(#eaf6fe,#11263a)}
+.vid.sas svg{color:var(--blue-d)}.vid.sas b{color:var(--blue-d)}.vid.sas small{color:var(--blue-d)}
+.sasrow .vid{width:100%}
+.pausa{margin:10px 0;padding:10px 14px;text-align:center;font-weight:700;color:var(--soft);background:light-dark(#f1f5f3,#18251f);border-radius:12px}
+.ex{margin:14px 18px;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.ex:last-child{margin-bottom:18px}
+.ex summary{cursor:pointer;list-style:none;padding:14px 16px;font:20px/1.15 Anton,Impact,sans-serif;font-weight:400;letter-spacing:.3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;min-height:48px}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary::before{content:"+";display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#0f2a12;font:22px/1 Inter,sans-serif;font-weight:800}
+.ex[open] summary::before{content:"–"}
+.ex summary small{font:13px/1.3 Inter,sans-serif;color:var(--soft);font-weight:600}
+.ex .prose{padding:0 16px 14px}
+.note{margin:14px 18px 0;padding:12px 14px;border-radius:12px;background:light-dark(#fffbe0,#26250f)}
+.lead{margin:0;color:var(--soft)}
+.go{display:flex;align-items:center;gap:12px;justify-content:space-between;width:100%;text-decoration:none;background:var(--lime);color:#0f2a12;border-radius:16px;padding:10px 16px;min-height:52px;text-align:left;font-weight:700}
+.go b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.2px}.go small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.go i{font-style:normal;font-size:24px;font-weight:800}.go:hover,.go:focus-visible{filter:brightness(.95);outline:2px solid var(--forest);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{font:700 15px Inter,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--lime)}
+.chip:focus-visible,.btn:focus-visible,.opt:focus-visible,.fc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fc{position:relative;height:230px;perspective:1000px;cursor:pointer;border-radius:20px}
+.face{position:absolute;inset:0;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;backface-visibility:hidden;transition:transform .45s}
+.face small{position:absolute;top:12px;left:0;right:0;font-weight:700;font-size:13px;opacity:.75}
+.face p{margin:0;font:600 21px/1.35 Inter,sans-serif;text-wrap:balance}
+.front{background:var(--forest);color:#fff}.back{background:var(--blue);color:#fff;transform:rotateY(180deg)}
+.fc.flip .front{transform:rotateY(180deg)}.fc.flip .back{transform:rotateY(360deg)}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
+.fcbar{display:flex;justify-content:space-between;align-items:center;margin:10px 0;color:var(--soft);font-weight:600}
+.fcact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:800 15px Inter,sans-serif;border:0;border-radius:14px;padding:10px 16px;min-height:48px;background:var(--forest);color:var(--lime);cursor:pointer}
+.btn.no{background:#e4572e;color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.sm{min-height:44px;padding:6px 12px;font-size:14px}
+.tip{color:var(--soft);font-size:14px;margin:12px 0 0}
+.exhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:2px solid var(--line);padding-bottom:8px}
+.exhead h3{font:22px/1.1 Anton,Impact,sans-serif;font-weight:400;margin:0;color:var(--blue-d)}#ex-score{font-weight:700;color:var(--soft);font-size:14px}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}.q h3{font:18px/1 Anton,Impact,sans-serif;font-weight:400;margin:0 0 6px;color:light-dark(#0f2a12,#d8f23b)}.q p{margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{font:500 15px/1.35 Inter,sans-serif;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opt.sm{min-width:48px;text-align:center;font-weight:800}
+.opt.sel{border-color:var(--blue);background:light-dark(#e6f4fd,#16303f)}
+.opt.right,select.right{border-color:#2e9d1f;background:light-dark(#e3f6d7,#1b3418)}.opt.wrong,select.wrong{border-color:#e4572e;background:light-dark(#fde6df,#3a1d14)}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.vf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.vfb{display:flex;gap:6px;flex:none}
+select{font:16px Inter,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px;min-height:44px;background:var(--card);color:var(--ink);max-width:48%;flex:none}
+textarea{width:100%;font:16px/1.4 Inter,sans-serif;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);margin-bottom:8px}
+.check,.reveal{margin-top:10px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:12px;background:light-dark(#f1f5f3,#18251f)}.fb.good{background:light-dark(#e3f6d7,#1b3418)}.fb.bad{background:light-dark(#fde6df,#3a1d14)}
+.self{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .go{max-width:420px}
+@media(max-width:600px){.vf{flex-direction:column;align-items:stretch}select{max-width:100%}}
+.mini{margin:12px auto 0;max-width:560px;border:2px dashed var(--line);border-radius:14px;text-align:left}
+.mini summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:800;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;min-height:44px}
+.mini summary::-webkit-details-marker{display:none}
+.mini summary::before{content:"?";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800}
+.mini summary small{font-weight:600;color:var(--soft);font-size:13px}
+.miniq{padding:0 14px 12px}.mq{padding:8px 0;border-top:1px dashed var(--line)}.mq p{margin:4px 0 8px}
+.mscore{font-weight:800;margin:8px 0 0;color:var(--blue-d)}
+.foot{color:var(--soft);font-size:14px;text-align:center;margin-top:24px}
+.foot b{color:var(--ink)}
+@media(max-width:600px){.top .t2{text-align:left}.dhead h2{font-size:30px}.sum h1{font-size:38px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="t1">Desafio<b>Gramática 5 dias</b></div>
+<div class="t2">Português · 8º ano<small>Caps. 13, 14, 15 e 16 · até 1h30 por dia</small></div>
+</div></header>
+<main class="wrap">
+<section class="sum">
+<div>Não se perca! Aqui está o seu</div>
+<span class="mk">Sumário de estudo</span>
+<h1>5 dias</h1>
+<p class="hint">Toque para ir direto ao dia</p>
+<nav>
+<a href="#como">Como usar o plano<span class="dots"></span><span class="k">início</span></a>
+<a href="#treino">Flashcards e exercícios<span class="dots"></span><span class="k">treino</span></a>
+<a href="#dia-1">Dia 1 · Base + substantivas<span class="dots"></span><span class="k">cap. 13</span></a>
+<a href="#dia-2">Dia 2 · Adjetivas<span class="dots"></span><span class="k">cap. 14</span></a>
+<a href="#dia-3">Dia 3 · Adverbiais<span class="dots"></span><span class="k">cap. 15</span></a>
+<a href="#dia-4">Dia 4 · Coerência e coesão<span class="dots"></span><span class="k">cap. 16</span></a>
+<a href="#dia-5">Dia 5 · Simulado + véspera<span class="dots"></span><span class="k">tudo</span></a>
+<a href="#simulado-interativo">Simulado completo<span class="dots"></span><span class="k">33 questões</span></a>
+</nav>
+</section>
+<section class="card" id="como">
+<h2>Como funciona cada dia</h2>
+<div class="prose">
+<p>Cada dia é um <b>treino</b> com blocos, igual a uma planilha de academia. Em cada bloco você vê <b>o que fazer</b>, <b>quanto tempo</b> leva e um botão de <b>vídeo explicativo</b>. Depois do vídeo, abra o <b>Teste rápido do bloco</b> (3 perguntas) para ver se entendeu. A <b>explicação completa</b> do assunto e os <b>flashcards</b> ficam no fim de cada dia: toque para abrir.</p>
+<p>Os vídeos do <b>SAS</b> abrem no portal: entre com a sua conta e vá em Livro 3 → o capítulo do dia → <b>Vídeo</b>. Os do YouTube são, quase todos, do <b>Professor Noslen</b>.</p>
+</div>
+<details class="ex" style="margin:14px 0 0"><summary>Como estudar <small>leia em 2 minutos</small></summary><div class="prose"><p><strong>1. Teste-se em vez de reler.</strong> Uma grande revisão de pesquisas avaliou 10 técnicas de estudo. <strong>Fazer testes</strong> e <strong>espaçar o estudo</strong> ficaram no topo. <strong>Reler e grifar</strong> ficaram entre as menos úteis (<a href="https://www.aft.org/ae/fall2013/dunlosky">Dunlosky, American Educator</a>). Reler dá a <em>sensação</em> de que você sabe, sem fazer você lembrar mais depois (<a href="https://pubmed.ncbi.nlm.nih.gov/16507066/">PubMed</a>).</p>
+<p><strong>2. Use flashcards do jeito certo.</strong> Escreva ou fale a resposta <strong>antes</strong> de virar a carta. Acertou: tire a carta do monte. Errou: ela vai para o fim. No dia seguinte, repita (<a href="https://www.aft.org/ae/fall2013/dunlosky">Dunlosky</a>). Pode ser papel, Quizlet ou Anki.</p>
+<p><strong>3. Volte ao mesmo tema em dias diferentes.</strong> Estudar tudo de uma vez faz você "aprender rápido e esquecer rápido" (<a href="https://www.aft.org/ae/fall2013/dunlosky">Dunlosky</a>). Por isso cada tema aparece de novo nos dias seguintes.</p>
+<p><strong>4. Primeiro um tema por vez, depois misturar.</strong> Misturar tipos de exercício ajuda muito em várias matérias. Mas, para regras bem específicas (como as de vírgula), misturar logo de cara não ajudou (<a href="https://www.aft.org/ae/fall2013/dunlosky">Dunlosky</a>). Então: aprenda cada tema separado (Dias 1 a 3) e misture no simulado (Dia 4).</p>
+<p><strong>5. Blocos de 25 a 40 min, com pausas de 5 a 10 min.</strong> O Pomodoro (25 + 5) é só um jeito de organizar. Um estudo não achou vantagem dele sobre fazer pausas quando você sente que precisa (<a href="https://www.mdpi.com/2076-328X/15/7/861">Behavioral Sciences, 2025</a>). Na pausa: água, alongar, lanche. <strong>Celular longe</strong> durante o bloco.</p>
+<p><strong>6. Durma de 8 a 10 horas.</strong> É o que a Sociedade Brasileira de Pediatria recomenda para quem tem de 13 a 18 anos. Dormir pouco piora a concentração e as notas (<a href="https://www.sbp.com.br/pediatria-para-familias/cuidados-com-a-saude/privacao-de-sono-na-populacao-pediatrica/">SBP</a>). Alunos que estudaram mais <strong>cortando o sono</strong> foram pior no dia seguinte (<a href="https://www.uclahealth.org/news/release/cramming-for-a-test-dont-do-it-say-ucla-researchers">UCLA Health</a>). <strong>Nada de virar a noite.</strong></p>
+<blockquote>
+<p><strong>Material:</strong> livro (os quadros "Recapitulando" das p. 112 e p. 141 e a parte de coesão do cap. 16), caderno, 20 a 30 cartões e este plano.</p>
+</blockquote></div></details>
+</section>
+<section class="card" id="treino">
+<h2>Área de treino</h2>
+<p class="lead">Estude direto aqui: flashcards para virar e exercícios com correção na hora. Os botões verdes-limão dentro de cada dia trazem você para cá já no monte certo.</p>
+</section>
+<section class="card" id="flashcards">
+<h2>Flashcards</h2>
+<div class="chips" role="group" aria-label="Escolha o monte">
+<button class="chip" data-deck="1">Dia 1</button><button class="chip" data-deck="2">Dia 2</button><button class="chip" data-deck="3">Dia 3</button><button class="chip" data-deck="4">Dia 4</button><button class="chip" data-deck="all">Todos</button><button class="chip" data-deck="erros">Os que errei</button>
+</div>
+<div id="fc-card" class="fc" tabindex="0" role="button" aria-label="Toque para virar o card">
+<div class="face front"><small>Pergunta · toque para virar</small><p id="fc-front"></p></div>
+<div class="face back"><small>Resposta</small><p id="fc-back"></p></div>
+</div>
+<div class="fcbar"><span id="fc-prog"></span><button class="btn sm ghost" id="fc-shuffle">Embaralhar</button></div>
+<div id="fc-act" class="fcact" hidden><button class="btn no" id="fc-no">Errei</button><button class="btn" id="fc-ok">Acertei</button></div>
+<p class="tip">Tente responder em voz alta <b>antes</b> de virar. Errou? O card volta para o fim do monte e fica salvo em "Os que errei".</p>
+</section>
+<section class="card" id="exercicios">
+<h2>Exercícios</h2>
+<div class="chips" role="group" aria-label="Escolha os exercícios">
+<button class="chip" data-day="1">Dia 1</button><button class="chip" data-day="2">Dia 2</button><button class="chip" data-day="3">Dia 3</button><button class="chip" data-day="4">Dia 4</button><button class="chip" data-day="5">Mistura</button><button class="chip" data-day="all">Simulado completo</button>
+</div>
+<div class="exhead"><h3 id="ex-title"></h3><span id="ex-score"></span></div>
+<div id="ex-list"></div>
+</section>
+<section class="day" id="dia-1">
+<header class="dhead"><span class="dn">Dia 1</span><h2>Base + orações substantivas</h2><p class="cap">Capítulo 13</p></header>
+<div class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></svg><p>Livro: cap. 13 "Como surge uma lei", seção <b>Linguagem em foco</b> (p. 70). Predicativas nas <b>p. 71–72</b>, completivas nominais na <b>p. 73</b>, depois apositivas e pontuação. Resumo no quadro <b>Recapitulando, p. 80</b>, com os Exercícios de fixação logo depois.</p></div>
+<div class="sasrow"><a class="vid sas" href="https://app.portalsaseducacao.com.br/conteudo/materiais/689f9bfdef77bf437f03ad74/secoes/689f9bfdef77bf437f03ad70" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Vídeo do SAS: cap. 13</b><small>Portal → Livro 3 → "Como surge uma lei" → Vídeo</small></span></a></div>
+<ol class="blocos"><li class="bloco"><h4>Bloco 01 · Aquecimento</h4><p><b>Base: oração e período.</b> Veja o vídeo e leia a primeira parte da explicação. Treino: em 3 frases do livro, conte os verbos e diga se o período é simples ou composto.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="vid" href="https://www.youtube.com/watch?v=MPc_VoWP6aA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Período simples e composto</b><small>Profa. Pamba · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="base"></div></details></li><li class="bloco"><h4>Bloco 02 · Teoria</h4><p><b>Orações substantivas.</b> Assista ao vídeo (ele mostra todas as funções; foque em predicativa, completiva nominal e apositiva) e leia a explicação e o Recapitulando da p. 80.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>25 min</span><a class="vid" href="https://www.youtube.com/watch?v=_kzTFOzf-_w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Orações subordinadas substantivas</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="subs"></div></details></li><li class="pausa">Pausa de 5 min: água, alongar, celular continua longe</li><li class="bloco"><h4>Bloco 03 · Prática</h4><p><b>Exercícios de fixação</b> da p. 80 ou os do site. Em cada frase: ache o "que", troque a oração por "isso" e diga a função.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>30 min</span><a class="go" href="#exercicios-dia-1"><span><b>Exercícios do Dia 1</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a><a class="vid" href="https://www.youtube.com/watch?v=HJBQ7QlwXhI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Exercícios de orações substantivas</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="subsx"></div></details></li><li class="bloco"><h4>Bloco 04 · Autoteste</h4><p>Feche tudo e escreva de memória: as 3 substantivas do cap. 13 com um exemplo de cada, e a diferença entre "que" integrante e "que" relativo.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="go" href="#flashcards-dia-1"><span><b>Flashcards do Dia 1</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li></ol>
+<details class="ex"><summary>Explicação do assunto <small>a aula do dia, leia com calma</small></summary><div class="prose"><h3>Primeiro, a base: oração e período</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>O que é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oração</strong></td>
+<td>Frase (ou parte dela) que tem <strong>verbo</strong></td>
+<td>"A comida desce."</td>
+</tr>
+<tr>
+<td><strong>Período simples</strong></td>
+<td>Só <strong>1</strong> oração (1 verbo)</td>
+<td>"O estômago digere a comida."</td>
+</tr>
+<tr>
+<td><strong>Período composto</strong></td>
+<td><strong>2 ou mais</strong> orações</td>
+<td>"O estômago, <strong>que</strong> é um órgão muscular, digere a comida."</td>
+</tr>
+<tr>
+<td><strong>Oração principal</strong></td>
+<td>A que "manda" na frase e não depende de outra</td>
+<td>"O estômago digere a comida"</td>
+</tr>
+<tr>
+<td><strong>Oração subordinada</strong></td>
+<td><strong>Depende</strong> da principal e tem uma função dentro dela</td>
+<td>"que é um órgão muscular"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Macete:</strong> conte os verbos. 1 verbo = período simples. 2 ou mais = período composto. <strong>Locução verbal</strong> ("vai estudar", "tinha feito") conta como <strong>um verbo só</strong>.</p>
+<p><strong>Nos capítulos 13, 14 e 15 você vai ver 3 tipos de subordinada:</strong></p><ul><li><strong>Substantiva</strong> (cap. 13) = funciona como um <strong>substantivo</strong> (troca por "isso").</li><li><strong>Adjetiva</strong> (cap. 14) = funciona como um <strong>adjetivo</strong> (caracteriza um substantivo).</li><li><strong>Adverbial</strong> (cap. 15) = funciona como um <strong>advérbio</strong> (dá uma circunstância: tempo, causa, condição...).</li></ul>
+<h3>Agora, o que é oração substantiva</h3>
+<p>A <strong>oração subordinada substantiva</strong> funciona como um <strong>substantivo</strong>: ocupa o lugar de sujeito, objeto, predicativo, complemento nominal ou aposto da oração principal. Ela costuma começar com uma <strong>conjunção integrante</strong>: <strong>que</strong> ou <strong>se</strong>.</p>
+<p><strong>Macete:</strong> troque a oração inteira por <strong>"isso"</strong>. Se a frase continuar fazendo sentido, a oração é substantiva.
+"O necessário é <strong>que haja regulamentação</strong>." → "O necessário é <strong>isso</strong>."</p>
+<p>O livro lembra que você <strong>já estudou</strong> as substantivas que fazem papel de <strong>sujeito</strong> (subjetivas) e de <strong>objeto</strong> (objetivas diretas e indiretas). O capítulo 13 traz as <strong>outras três funções</strong>:</p>
+<h3>As 3 substantivas do capítulo 13</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Função</th>
+<th>Como reconhecer</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Predicativa</strong></td>
+<td>predicativo do sujeito</td>
+<td>Vem depois de um <strong>verbo de ligação</strong> (é, era, foi, parece…) e a principal tem seu próprio sujeito</td>
+<td>"O necessário <strong>é</strong> <em>que haja regulamentação do assunto</em>." (livro)</td>
+</tr>
+<tr>
+<td><strong>Completiva nominal</strong></td>
+<td>complemento nominal</td>
+<td>Completa um <strong>nome</strong> (substantivo, adjetivo ou advérbio) e vem com <strong>preposição</strong></td>
+<td>"Existe a exigência <strong>de</strong> <em>que as empresas adotem procedimentos adequados</em>." (livro)</td>
+</tr>
+<tr>
+<td><strong>Apositiva</strong></td>
+<td>aposto</td>
+<td><strong>Explica</strong> um termo; geralmente vem depois de <strong>dois-pontos</strong></td>
+<td>"Os tutores querem uma coisa: <em>que seus animais viajem com segurança</em>."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Macetes:</strong>
+- <strong>Predicativa:</strong> procure o verbo de ligação na principal: "O problema <strong>é</strong> que…", "O fundamental <strong>é</strong> que…".
+- <strong>Completiva nominal:</strong> pergunte ao nome: "exigência <strong>de quê</strong>?", "certeza <strong>de quê</strong>?". A oração responde, sempre com preposição.
+- <strong>Apositiva:</strong> "uma coisa<strong>:</strong> que…", "só isto<strong>:</strong> que…". Os dois-pontos anunciam a explicação.</p>
+<h3>Desenvolvida x reduzida</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Como é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desenvolvida</strong></td>
+<td>conjunção integrante (que/se) + verbo conjugado</td>
+<td>"O importante é <strong>que você estude</strong>."</td>
+</tr>
+<tr>
+<td><strong>Reduzida</strong></td>
+<td>sem conectivo, verbo no <strong>infinitivo</strong></td>
+<td>"O importante é <strong>estudar</strong>."</td>
+</tr>
+</tbody>
+</table></div>
+<p>A forma muda, mas a <strong>função continua a mesma</strong>. Exemplo do livro de completiva nominal reduzida: "O texto legal destaca a responsabilidade <strong>de garantir conforto</strong> e segurança aos animais."</p>
+<h3>Vírgula e dois-pontos (regra do livro)</h3>
+<ul>
+<li><strong>Predicativa e completiva nominal</strong> são <strong>exigidas</strong> pela principal: <strong>nunca</strong> se separam com vírgula. Errado: "Tenho certeza, de que vou passar."</li>
+<li><strong>Apositiva</strong> só explica: pode vir depois de <strong>dois-pontos</strong> ou <strong>entre vírgulas</strong>. "Só peço uma coisa<strong>:</strong> que você leia o projeto."</li>
+</ul>
+<h3>Pegadinhas do cap. 13</h3>
+<ul>
+<li><strong>"Que" integrante x "que" relativo (cap. 14).</strong> O relativo <strong>retoma</strong> um substantivo e troca por "o qual": "A lei <strong>que</strong> foi aprovada" = "a lei <strong>a qual</strong> foi aprovada". O integrante <strong>não retoma nada</strong>, e a oração inteira troca por "isso": "O necessário é <strong>que</strong> a lei seja aprovada" = "O necessário é isso".</li>
+<li><strong>Predicativa x subjetiva.</strong> "<strong>O necessário é</strong> que haja regulamentação": a principal tem sujeito ("O necessário"), então a oração é <strong>predicativa</strong>. Já em "<strong>É necessário</strong> que haja regulamentação", a oração é o <strong>sujeito</strong> de "é necessário" (subjetiva).</li>
+<li><strong>Completiva nominal x objetiva indireta.</strong> Se a preposição é pedida por um <strong>nome</strong>, é completiva nominal: "a necessidade <strong>de</strong> saber". Se é pedida por um <strong>verbo</strong>, é objetiva indireta: "Os tutores <strong>gostaram de</strong> saber do projeto." (livro)</li>
+<li><strong>Apositiva x adjetiva explicativa.</strong> Apositiva: dois-pontos + "que" integrante explicando um termo ("uma coisa: que…"). Adjetiva explicativa: entre vírgulas, com pronome relativo ("A lei, que foi aprovada, …").</li>
+</ul></div></details>
+</section><section class="day" id="dia-2">
+<header class="dhead"><span class="dn">Dia 2</span><h2>Orações adjetivas</h2><p class="cap">Capítulo 14</p></header>
+<div class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></svg><p>Livro: cap. 14 "Organizando aprendizados", seção <b>Linguagem em foco</b> (p. 102). Resumo no quadro <b>Recapitulando, p. 112</b>, com os Exercícios de fixação logo depois.</p></div>
+<div class="sasrow"><a class="vid sas" href="https://app.portalsaseducacao.com.br/conteudo/materiais/689f9bfdef77bf437f03ad74/secoes/689f9bfdef77bf437f03ad70" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Vídeo do SAS: cap. 14</b><small>Portal → Livro 3 → "Organizando aprendizados" → Vídeo</small></span></a></div>
+<ol class="blocos"><li class="bloco"><h4>Bloco 01 · Revisão</h4><p>Flashcards das substantivas, começando pelos que você errou ontem.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>10 min</span><a class="go" href="#flashcards-dia-1"><span><b>Flashcards do Dia 1</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li><li class="bloco"><h4>Bloco 02 · Teoria</h4><p><b>Orações adjetivas.</b> Assista ao vídeo, leia a explicação e o Recapitulando da p. 112.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>25 min</span><a class="vid" href="https://www.youtube.com/watch?v=HQcPjCQ72bo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Orações subordinadas adjetivas</b><small>Prof. Noslen · clique para assistir</small></span></a><a class="vid" href="https://www.youtube.com/watch?v=rr9KBwRuKaA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Pronomes relativos (Fundamental)</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="adj"></div></details></li><li class="pausa">Pausa de 5 min: água, alongar, celular continua longe</li><li class="bloco"><h4>Bloco 03 · Prática</h4><p><b>Exercícios de fixação</b> de adjetivas. Em cada frase: ache o pronome relativo, o antecedente e diga se é restritiva ou explicativa.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>25 min</span><a class="go" href="#exercicios-dia-2"><span><b>Exercícios do Dia 2</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a><a class="vid" href="https://www.youtube.com/watch?v=u6B4P3-GoVg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Exercícios de orações adjetivas</b><small>Prof. Noslen · clique para assistir</small></span></a><a class="vid" href="https://www.youtube.com/watch?v=XyfSrMgW9qs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Onde ou aonde?</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="adjx"></div></details></li><li class="bloco"><h4>Bloco 04 · Autoteste</h4><p>Escreva de memória os 5 pronomes relativos e a diferença entre restritiva e explicativa. Bônus: explique a diferença entre o "que" do cap. 13 e o do cap. 14.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="go" href="#flashcards-dia-2"><span><b>Flashcards do Dia 2</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li></ol>
+<details class="ex"><summary>Explicação do assunto <small>a aula do dia, leia com calma</small></summary><div class="prose"><h3>Orações subordinadas adjetivas</h3>
+<p><strong>Regra do livro (p. 112):</strong> a oração adjetiva <strong>caracteriza ou explica um nome</strong> (geralmente um substantivo) da oração principal. Ela se liga a esse nome por um <strong>pronome relativo</strong> e tem a mesma função de um adjetivo: é <strong>adjunto adnominal</strong>.</p>
+<p><strong>Macete:</strong> troque a oração por um adjetivo. Se fizer sentido, é adjetiva.
+"O aluno <strong>que estuda</strong>" = "O aluno <strong>estudioso</strong>".</p>
+<h3>Os 5 pronomes relativos</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pronome</th>
+<th>Quando usar</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>que</strong></td>
+<td>O mais comum: pessoa ou coisa</td>
+<td>"O órgão <strong>que</strong> absorve os nutrientes..."</td>
+</tr>
+<tr>
+<td><strong>o qual</strong> (a qual, os quais, as quais)</td>
+<td>Igual ao "que"; concorda com o antecedente</td>
+<td>"A pesquisa <strong>na qual</strong> me baseei..."</td>
+</tr>
+<tr>
+<td><strong>cujo</strong> (cuja, cujos, cujas)</td>
+<td>Indica <strong>posse</strong>; concorda com o que vem <strong>depois</strong>; <strong>nunca</strong> leva artigo depois</td>
+<td>"A árvore <strong>cuja</strong> seiva vira borracha" (nunca "cuja a")</td>
+</tr>
+<tr>
+<td><strong>onde</strong></td>
+<td>Só para <strong>lugar</strong> (= em que)</td>
+<td>"A aldeia <strong>onde</strong> vivem..."</td>
+</tr>
+<tr>
+<td><strong>quem</strong></td>
+<td>Só para <strong>pessoa</strong>, geralmente com preposição</td>
+<td>"A professora <strong>com quem</strong> falei..."</td>
+</tr>
+</tbody>
+</table></div>
+<p>O "<strong>antecedente</strong>" é a palavra que o pronome relativo retoma. Ele quase sempre vem <strong>logo antes</strong> do pronome. Em "As vilosidades, <strong>que</strong> permitem a passagem dos nutrientes...", o antecedente é <strong>vilosidades</strong>.</p>
+<h3>Restritiva x explicativa (a tabela mais importante do cap. 14)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Restritiva</strong></th>
+<th><strong>Explicativa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O que faz</td>
+<td><strong>Especifica</strong>: diz <em>qual</em> é o ser de quem se fala</td>
+<td><strong>Acrescenta</strong> uma informação a mais</td>
+</tr>
+<tr>
+<td>É essencial?</td>
+<td>Sim; sem ela, muda o sentido</td>
+<td>Não; dá para tirar</td>
+</tr>
+<tr>
+<td>Vírgula</td>
+<td><strong>SEM</strong> vírgula</td>
+<td><strong>ENTRE</strong> vírgulas (às vezes travessão ou parênteses)</td>
+</tr>
+<tr>
+<td>Na fala</td>
+<td>Sem pausa</td>
+<td>Com pausa e mudança de entonação</td>
+</tr>
+<tr>
+<td>Exemplo do livro</td>
+<td>"O movimento <strong>que empurra a comida</strong> se chama peristaltismo."</td>
+<td>"As vilosidades, <strong>que permitem a passagem dos nutrientes para o sangue</strong>, revestem o intestino delgado."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A vírgula muda o sentido:</strong>
+- "Os alunos <strong>que estudaram</strong> passaram." → só <strong>alguns</strong> alunos estudaram, e esses passaram (restritiva).
+- "Os alunos, <strong>que estudaram</strong>, passaram." → <strong>todos</strong> os alunos estudaram e passaram (explicativa).</p>
+<p>Exemplo do livro: "gera correntes no manto <strong>que empurram as placas</strong>" (especifica <em>quais</em> correntes) x "gera correntes no manto<strong>, que empurram as placas,</strong>" (só acrescenta uma informação sobre as correntes). A prova pode perguntar <strong>o que muda para o leitor</strong>. Resposta: com vírgula, a informação é extra; sem vírgula, ela é necessária para saber de quais correntes se fala.</p>
+<p><strong>Macete:</strong> se o substantivo já é <strong>único</strong> (nome próprio, "o Sol", "minha mãe"), a oração é quase sempre <strong>explicativa</strong>, com vírgulas. Exemplo: "O Brasil, que é o maior país da América do Sul, ...".</p>
+<h3>Pegadinhas do cap. 14</h3>
+<ul>
+<li><strong>Nem todo "que" é pronome relativo.</strong> Teste: troque por "o qual / a qual". Se der certo, é relativo. "O livro <strong>que</strong> li" → "o livro <strong>o qual</strong> li" (relativo). "Espero <strong>que</strong> você venha" → não dá para trocar, então <strong>não</strong> é relativo.</li>
+<li><strong>"Cujo o" está errado.</strong> Depois de <em>cujo</em> não vem artigo: "o menino cujo pai...".</li>
+<li><strong>"Onde" só para lugar.</strong> "A época <strong>onde</strong> eu nasci" está errado; o certo é "a época <strong>em que</strong> eu nasci".</li>
+<li><strong>Aposto com oração adjetiva dentro.</strong> Em "A faringe, <strong>órgão que se estende ao longo do pescoço</strong>, ...", o trecho entre vírgulas é um <strong>aposto explicativo</strong> (explica o que é a faringe), e dentro dele há a oração adjetiva "que se estende ao longo do pescoço".</li>
+</ul></div></details>
+</section><section class="day" id="dia-3">
+<header class="dhead"><span class="dn">Dia 3</span><h2>Orações adverbiais</h2><p class="cap">Capítulo 15</p></header>
+<div class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></svg><p>Livro: cap. 15 "Ciência para todos" (começa na p. 122), seção <b>Linguagem em foco</b>. Resumo no quadro <b>Recapitulando, p. 141</b>, seguido dos Exercícios de fixação.</p></div>
+<div class="sasrow"><a class="vid sas" href="https://app.portalsaseducacao.com.br/conteudo/materiais/689f9bfdef77bf437f03ad74/secoes/689f9bfdef77bf437f03ad70" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Vídeo do SAS: cap. 15</b><small>Portal → Livro 3 → "Ciência para todos" → Vídeo</small></span></a></div>
+<ol class="blocos"><li class="bloco"><h4>Bloco 01 · Revisão</h4><p>Flashcards misturados dos Dias 1 e 2.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>10 min</span><a class="go" href="#flashcards-dia-1"><span><b>Flashcards do Dia 1</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a><a class="go" href="#flashcards-dia-2"><span><b>Flashcards do Dia 2</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li><li class="bloco"><h4>Bloco 02 · Teoria</h4><p><b>Os 9 tipos de adverbiais.</b> Assista ao vídeo (no fim tem a paródia) e estude a tabela dos 9 tipos com o macete.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>25 min</span><a class="vid" href="https://www.youtube.com/watch?v=tCoaqWAaOKk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Orações adverbiais ♫ Ilariê Adverbial</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="adv"></div></details></li><li class="pausa">Pausa de 5 min: água, alongar, celular continua longe</li><li class="bloco"><h4>Bloco 03 · Teoria</h4><p><b>Desenvolvida x reduzida, os 3 sentidos de "como" e a vírgula.</b> Releia essas partes e faça 2 exemplos de cada.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="vid" href="https://www.youtube.com/playlist?list=PLVyIxkvuIqxr0CbIP9Gv7-QNxcZlcOuU8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Playlist: um vídeo por tipo de adverbial</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="advt"></div></details></li><li class="bloco"><h4>Bloco 04 · Prática</h4><p><b>Exercícios de fixação</b> de adverbiais, ou os do site.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>20 min</span><a class="go" href="#exercicios-dia-3"><span><b>Exercícios do Dia 3</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a><a class="vid" href="https://www.youtube.com/watch?v=XezyCSp7DtI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Exercícios de orações adverbiais</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="advx"></div></details></li><li class="bloco"><h4>Bloco 05 · Autoteste</h4><p>Escreva de memória os 9 tipos com 1 conectivo cada e confira.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="go" href="#flashcards-dia-3"><span><b>Flashcards do Dia 3</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li></ol>
+<details class="ex"><summary>Explicação do assunto <small>a aula do dia, leia com calma</small></summary><div class="prose"><p><strong>Regra do livro (p. 141):</strong> a oração adverbial <strong>depende da oração principal</strong> e funciona como um <strong>advérbio</strong>: indica uma <strong>circunstância</strong> (tempo, causa, condição...).</p>
+<h3>A tabela dos 9 tipos (conectivos do livro + exemplo)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Ideia</th>
+<th>Conectivos (livro)</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temporal</strong></td>
+<td>tempo</td>
+<td>quando, enquanto, logo que</td>
+<td>"<strong>Quando a chuva parou</strong>, os pesquisadores voltaram à mata."</td>
+</tr>
+<tr>
+<td><strong>Causal</strong></td>
+<td>causa</td>
+<td>porque, como, já que</td>
+<td>"<strong>Como a trilha estava alagada</strong>, a coleta foi adiada."</td>
+</tr>
+<tr>
+<td><strong>Condicional</strong></td>
+<td>condição</td>
+<td>se, caso, desde que</td>
+<td>"<strong>Se a floresta for preservada</strong>, novas espécies serão descobertas."</td>
+</tr>
+<tr>
+<td><strong>Proporcional</strong></td>
+<td>proporção</td>
+<td>à medida que, quanto mais… mais</td>
+<td>"<strong>À medida que as coletas avançam</strong>, novas espécies são identificadas." (livro)</td>
+</tr>
+<tr>
+<td><strong>Final</strong></td>
+<td>finalidade</td>
+<td>para que, a fim de que</td>
+<td>"Os cientistas coletaram amostras <strong>para que o látex fosse analisado</strong>."</td>
+</tr>
+<tr>
+<td><strong>Concessiva</strong></td>
+<td>"apesar disso"</td>
+<td>embora, mesmo que</td>
+<td>"<strong>Embora a floresta seja imensa</strong>, os pesquisadores avançaram no estudo." (livro)</td>
+</tr>
+<tr>
+<td><strong>Consecutiva</strong></td>
+<td>consequência</td>
+<td>tão… que, tanto… que</td>
+<td>"A biodiversidade é tão rica <strong>que novas espécies são descobertas constantemente</strong>." (livro)</td>
+</tr>
+<tr>
+<td><strong>Comparativa</strong></td>
+<td>comparação</td>
+<td>como, mais… (do) que, tão… quanto</td>
+<td>"O látex valia mais <strong>do que o ouro</strong> (valia)."</td>
+</tr>
+<tr>
+<td><strong>Conformativa</strong></td>
+<td>conformidade</td>
+<td>conforme, segundo, de acordo com</td>
+<td>"<strong>Conforme os pesquisadores explicaram</strong>, os indígenas já usavam o látex."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Macete para lembrar os 9 (use se ajudar): "4 CON + 2 C + T, F, P".</strong>
+- <strong>4 CON:</strong> <strong>Con</strong>dicional, <strong>Con</strong>cessiva, <strong>Con</strong>secutiva, <strong>Con</strong>formativa
+- <strong>2 C:</strong> <strong>C</strong>ausal, <strong>C</strong>omparativa
+- <strong>T, F, P:</strong> <strong>T</strong>emporal, <strong>F</strong>inal, <strong>P</strong>roporcional</p>
+<p><strong>Atenção nos tipos "de duas partes":</strong> na consecutiva ("tão… <strong>que</strong>") e na comparativa ("mais… <strong>do que</strong>"), a oração subordinada é a parte que começa no <strong>que</strong>. Na comparativa, o verbo costuma ficar <strong>escondido</strong> ("do que o ouro <em>valia</em>").</p>
+<h3>Desenvolvida x reduzida</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Como é</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desenvolvida</strong></td>
+<td>Tem conectivo + verbo <strong>conjugado</strong></td>
+<td>"<strong>Quando terminaram a pesquisa</strong>, escreveram o relatório."</td>
+</tr>
+<tr>
+<td><strong>Reduzida de infinitivo</strong></td>
+<td>Verbo terminado em -ar/-er/-ir</td>
+<td>"<strong>Ao terminar a pesquisa</strong>, escreveram o relatório." / "Estudaram <strong>para entender</strong> o látex."</td>
+</tr>
+<tr>
+<td><strong>Reduzida de gerúndio</strong></td>
+<td>Verbo terminado em -ndo</td>
+<td>"<strong>Terminando a pesquisa</strong>, escreveram o relatório."</td>
+</tr>
+<tr>
+<td><strong>Reduzida de particípio</strong></td>
+<td>Verbo terminado em -ado/-ido</td>
+<td>"<strong>Terminada a pesquisa</strong>, escreveram o relatório."</td>
+</tr>
+</tbody>
+</table></div>
+<p>A reduzida tem o <strong>mesmo sentido</strong> da desenvolvida, mas não tem conjunção. Para classificar uma reduzida, transforme-a em desenvolvida e veja qual conectivo cabe.</p>
+<h3>Classifique pelo SENTIDO, não só pela palavrinha</h3>
+<p>O livro avisa: <strong>o mesmo conectivo pode ter sentidos diferentes</strong>. O campeão é o <strong>"como"</strong>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>"Como"...</th>
+<th>Troque por</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Causal</strong></td>
+<td>porque / já que</td>
+<td>"<strong>Como</strong> choveu, a coleta foi adiada." (sempre <strong>no início</strong> da frase)</td>
+</tr>
+<tr>
+<td><strong>Comparativo</strong></td>
+<td>assim como</td>
+<td>"O látex escorre <strong>como</strong> leite."</td>
+</tr>
+<tr>
+<td><strong>Conformativo</strong></td>
+<td>conforme</td>
+<td>"<strong>Como</strong> a professora explicou, a borracha vem do látex."</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outros que confundem:
+- <strong>"desde que"</strong>: condicional ("Pode ir <strong>desde que</strong> termine a tarefa" = se terminar) x tempo ("<strong>Desde que</strong> cheguei, estudo" = a partir de quando).
+- <strong>Concessiva x "mas"</strong>: "Embora estivesse cansado, terminou" tem a mesma ideia de "Estava cansado, <strong>mas</strong> terminou". Ao trocar "mas" por "<strong>embora</strong>", o verbo muda para o subjuntivo: "Embora <strong>estivesse</strong>", "Embora <strong>seja</strong>".</p>
+<h3>Posição e vírgula (regra do livro)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Onde está a adverbial</th>
+<th>Vírgula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Antes</strong> da principal</td>
+<td><strong>Obrigatória</strong>: "Quando a chuva parou<strong>,</strong> voltaram."</td>
+</tr>
+<tr>
+<td><strong>Depois</strong> da principal</td>
+<td><strong>Facultativa</strong>: "Voltaram quando a chuva parou."</td>
+</tr>
+<tr>
+<td><strong>No meio</strong> da principal</td>
+<td><strong>Duas vírgulas obrigatórias</strong>: "Os pesquisadores<strong>,</strong> quando a chuva parou<strong>,</strong> voltaram."</td>
+</tr>
+</tbody>
+</table></div>
+<p>Erro clássico: colocar só <strong>uma</strong> das duas vírgulas quando a oração está no meio.</p></div></details>
+</section><section class="day" id="dia-4">
+<header class="dhead"><span class="dn">Dia 4</span><h2>Coerência e coesão</h2><p class="cap">Capítulo 16</p></header>
+<div class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></svg><p>Livro: cap. 16 "Entre pesquisas e relatórios", seção <b>Linguagem em foco</b> (p. 164). Coerência nas <b>p. 165–166</b>, coesão nas <b>p. 168–172</b>, Recapitulando na <b>p. 173</b> e Exercícios de fixação nas <b>p. 174–175</b>.</p></div>
+<div class="sasrow"><a class="vid sas" href="https://app.portalsaseducacao.com.br/conteudo/materiais/689f9bfdef77bf437f03ad74/secoes/689f9bfdef77bf437f03ad70" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Vídeo do SAS: cap. 16</b><small>Portal → Livro 3 → "Entre pesquisas e relatórios" → Vídeo</small></span></a></div>
+<ol class="blocos"><li class="bloco"><h4>Bloco 01 · Revisão</h4><p>Flashcards misturados dos Dias 1 a 3 (só os que você erra).</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>10 min</span><a class="go" href="#flashcards-erros"><span><b>Flashcards que você errou</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li><li class="bloco"><h4>Bloco 02 · Teoria</h4><p><b>Coerência:</b> os 6 tipos, com os exemplos de incoerência da tabela.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>20 min</span><a class="vid" href="https://www.youtube.com/watch?v=IIU6i3UXyi0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Coesão e coerência</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="coer"></div></details></li><li class="bloco"><h4>Bloco 03 · Teoria</h4><p><b>Coesão:</b> sequencial, referencial e lexical; hiperônimo e hipônimo.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>20 min</span><a class="vid" href="https://www.youtube.com/watch?v=iIQU2sb8GZU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Anáfora x catáfora (coesão referencial)</b><small>Prof. Noslen · clique para assistir</small></span></a><a class="vid" href="https://www.youtube.com/watch?v=AGoRgpivCwM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg><span><b>Exercícios de conjunção (coesão sequencial)</b><small>Prof. Noslen · clique para assistir</small></span></a></div><details class="mini"><summary>Teste rápido do bloco <small>3 perguntas depois do vídeo</small></summary><div class="miniq" data-k="coes"></div></details></li><li class="pausa">Pausa de 5 min: água, alongar, celular continua longe</li><li class="bloco"><h4>Bloco 04 · Prática</h4><p><b>Exercícios de fixação</b> do cap. 16, ou os do site.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>20 min</span><a class="go" href="#exercicios-dia-4"><span><b>Exercícios do Dia 4</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li><li class="bloco"><h4>Bloco 05 · Autoteste</h4><p>Responda de memória: "<i>mas</i> é coesão de que tipo?", "o que é hiperônimo?". Leia <b>A ponte entre os capítulos</b>, no fim da explicação.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>15 min</span><a class="go" href="#flashcards-dia-4"><span><b>Flashcards do Dia 4</b><small>aqui no site</small></span><i aria-hidden="true">→</i></a></div></li></ol>
+<details class="ex"><summary>Explicação do assunto <small>a aula do dia, leia com calma</small></summary><div class="prose"><p><strong>Coerência</strong> = o <strong>sentido</strong> do texto, a lógica. As ideias se ligam, não se contradizem, não se repetem à toa e servem para o público e a situação.
+<strong>Coesão</strong> = as <strong>"costuras"</strong> do texto: palavras que ligam as partes (pronomes, conjunções, advérbios...).
+As duas trabalham <strong>juntas</strong>.</p>
+<h3>Os 6 tipos de coerência</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O texto precisa...</th>
+<th>Exemplo de <strong>IN</strong>coerência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Semântica</strong></td>
+<td>ter sentido lógico, sem contradição</td>
+<td>"Estava sem fome, <strong>por isso</strong> comi três pratos."</td>
+</tr>
+<tr>
+<td><strong>Sintática</strong></td>
+<td>ter estrutura gramatical adequada (conectores, tempos verbais, ligação das orações)</td>
+<td>"<strong>Amanhã</strong> eu <strong>fui</strong> à biblioteca."</td>
+</tr>
+<tr>
+<td><strong>Temática</strong></td>
+<td>ter todas as informações ligadas ao tema principal</td>
+<td>Relatório sobre leitura que, no meio, fala do campeonato de futsal</td>
+</tr>
+<tr>
+<td><strong>Pragmática</strong></td>
+<td>servir ao contexto, a quem lê e à intenção de quem escreve</td>
+<td>Explicar a pesquisa para crianças de 6 anos com termos técnicos sem explicação</td>
+</tr>
+<tr>
+<td><strong>Estilística</strong></td>
+<td>usar a variedade de língua certa para o registro e o gênero</td>
+<td>Relatório de pesquisa com gírias: "A galera, tipo, amou ler, mano."</td>
+</tr>
+<tr>
+<td><strong>Genérica</strong></td>
+<td>respeitar as características do gênero</td>
+<td>Receita sem ingredientes nem modo de preparo; relatório sem metodologia nem resultados</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Pragmática x estilística (confunde muito):</strong> a <strong>pragmática</strong> pergunta se o texto <strong>funciona para aquela pessoa, naquela situação</strong>. A <strong>estilística</strong> pergunta se o <strong>jeito de falar</strong> (formal, informal, gíria) combina com o gênero.</p>
+<p><strong>3 ideias que o livro cobra:</strong>
+1. <strong>Figura de linguagem NÃO deixa o texto incoerente.</strong> "Carrego nos ombros o peso do dia" tem sentido figurado e é coerente.
+2. <strong>Texto com imagem</strong> (tirinha, gráfico, cartaz): a coerência vem da relação entre o texto e a imagem. Na tirinha do livro, o personagem está parado, mas "viajando" (sentido figurado), e isso é coerente.
+3. <strong>Pouca coesão não significa incoerência.</strong> A crônica "Menino", de Fernando Sabino, tem poucas palavras de ligação e é coerente graças ao contexto.</p>
+<h3>Os 3 tipos de coesão</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Relação</th>
+<th>Como funciona</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sequencial</strong></td>
+<td><strong>conexão / progressão</strong></td>
+<td>Conectivos que ligam ideias: causa, consequência, oposição, tempo, finalidade, conformidade...; também tempos verbais adequados</td>
+<td>porque, por isso, mas, porém, depois, para que, conforme, a fim de, além disso</td>
+</tr>
+<tr>
+<td><strong>Referencial</strong></td>
+<td><strong>reiteração</strong> (retomar)</td>
+<td><strong>Pronomes, advérbios, numerais</strong> que retomam algo já dito, para não repetir</td>
+<td>"<strong>Para isso</strong>" (isso = conhecer o comportamento do leitor); "<strong>Eles</strong>"; "lá"; "ambos"</td>
+</tr>
+<tr>
+<td><strong>Lexical</strong></td>
+<td><strong>associação</strong></td>
+<td><strong>Outras palavras</strong> do mesmo campo de sentido: sinônimos, hiperônimos, hipônimos, expressões genéricas</td>
+<td>"BookTok… <strong>Este fenômeno social</strong>"; "Machado de Assis e José de Alencar → <strong>esses autores</strong>"</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hiperônimo x hipônimo</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><strong>Hiperônimo</strong> (sentido amplo, "a caixa")</th>
+<th><strong>Hipônimos</strong> (sentido específico, "o que está dentro")</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fruta</td>
+<td>maçã, banana, uva</td>
+</tr>
+<tr>
+<td>animal</td>
+<td>cachorro, gato</td>
+</tr>
+<tr>
+<td>recursos / materiais</td>
+<td>podcasts, vídeos, relatórios</td>
+</tr>
+<tr>
+<td>escritores / autores</td>
+<td>Machado de Assis, José de Alencar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Macete:</strong> "maçã <strong>é um tipo de</strong> fruta". Quem vem depois de "é um tipo de" é o <strong>hiperônimo</strong>.</p>
+<h3>Pegadinhas do cap. 16</h3>
+<ul>
+<li><strong>"mas", "portanto", "porque" são coesão SEQUENCIAL, não referencial.</strong> O livro cobra isso em V ou F. Eles <strong>ligam</strong> ideias; não <strong>retomam</strong> nada.</li>
+<li><strong>Referencial ou lexical?</strong> Se quem retoma é um <strong>pronome, advérbio ou numeral</strong> ("isso", "eles", "lá"), é referencial. Se é <strong>uma palavra de sentido</strong> (sinônimo, hiperônimo, expressão como "esse fenômeno", "esses autores"), é lexical. O livro chama "Este fenômeno social" (retomando BookTok) de <strong>lexical</strong>. <em>(Dica: na prova, veja o que a questão destaca: o pronome ou a palavra de sentido.)</em></li>
+<li><strong>Pronome que confunde.</strong> Às vezes um pronome deixa a frase ambígua: em "O pai conversou com o filho e <strong>ele</strong> ficou triste", quem ficou triste? Nesses casos, use uma expressão. O livro usa "<strong>Esses espaços virtuais</strong>" para retomar "ambientes digitais", em vez de "eles".</li>
+<li><strong>Retirar um conector</strong> muda ou apaga a relação entre as ideias. Se a prova perguntar o efeito, diga <strong>que relação se perdeu</strong> (causa, oposição, conclusão...).</li>
+</ul>
+<h3>A ponte entre os 3 capítulos (isso costuma valer pontos extras)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>O que você estudou</th>
+<th>É coesão do tipo</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conectivos das adverbiais</strong> (quando, porque, embora, para que, conforme…) – cap. 15</td>
+<td><strong>Sequencial</strong></td>
+<td><strong>Ligam</strong> ideias e mostram a relação entre elas</td>
+</tr>
+<tr>
+<td><strong>Pronomes relativos</strong> (que, o qual, cujo, onde, quem) – cap. 14</td>
+<td><strong>Referencial</strong></td>
+<td><strong>Retomam</strong> o antecedente</td>
+</tr>
+<tr>
+<td><strong>Pronomes demonstrativos</strong> (esse, isso, este…) – cap. 16</td>
+<td><strong>Referencial</strong></td>
+<td><strong>Retomam</strong> algo já dito</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exemplo: "O látex, <strong>que</strong> vem da seringueira, é muito usado. <strong>Embora</strong> seja natural, <strong>ele</strong> precisa ser tratado." Aqui, "que" (relativo) e "ele" (pronome pessoal) fazem coesão <strong>referencial</strong>: os dois retomam <em>látex</em>. "Embora" (conectivo concessivo) faz coesão <strong>sequencial</strong>.</p><p><strong>E o capítulo 13?</strong> O "que" das orações substantivas é <strong>conjunção integrante</strong>: ele <strong>liga</strong> a oração subordinada à principal, mas <strong>não retoma</strong> nenhuma palavra. Por isso não faz coesão referencial, ao contrário do "que" relativo do cap. 14.</p></div></details>
+</section><section class="day" id="dia-5"><header class="dhead"><span class="dn">Dia 5</span><h2>Simulado + véspera</h2><p class="cap">Caps. 13 a 16 juntos · nada de matéria nova</p></header>
+<div class="where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></svg><p>Responda <b>sem consultar nada</b>. Antes de cada questão, pergunte: tem "que" que troca por "isso" (substantiva)? Tem pronome relativo (adjetiva)? Tem conectivo de circunstância (adverbial)? A palavra retoma algo ou liga ideias (coesão)?</p></div>
+<ol class="blocos"><li class="bloco"><h4>Bloco 01 · Revisão</h4><p>Flashcards: só o monte dos que você erra.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>10 min</span><a class="go" href="#flashcards-erros"><span><b>Flashcards que você errou</b><small>o site guarda os que você errou</small></span><i aria-hidden="true">→</i></a></div></li><li class="bloco"><h4>Bloco 02 · Simulado</h4><p>Faça o simulado completo com cronômetro. Se o tempo acabar, pare: o que importa é corrigir.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>45 min</span><a class="go" href="#simulado-interativo"><span><b>Fazer o simulado aqui no site</b><small>33 questões com correção na hora</small></span><i aria-hidden="true">→</i></a></div></li><li class="pausa">Pausa de 5 min: água, alongar, celular continua longe</li><li class="bloco"><h4>Bloco 03 · Correção</h4><p>Releia a explicação de cada questão que errou e explique em voz alta, como se ensinasse um colega, por que a resposta certa é a certa.</p><div class="row"><span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4l3 2M9 2h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>25 min</span></div></li></ol>
+<div class="note"><b>À noite:</b> pare de estudar 1 h antes de deitar e durma no horário de sempre. <b>Manhã da prova (10–15 min):</b> só os flashcards mais difíceis e as tabelas principais.</div>
+<details class="ex"><summary>Estratégia para a hora da prova</summary><div class="prose"><p><strong>Antes de começar:</strong> se estiver nervoso, escreva por uns minutos, num rascunho, o que está te preocupando. Num estudo, alunos que escreveram por 10 minutos sobre suas preocupações antes de uma prova foram melhor do que os que não escreveram (<a href="https://news.uchicago.edu/story/writing-about-worries-eases-anxiety-and-improves-test-performance">UChicago News</a>). Respire devagar algumas vezes.</p>
+<p><strong>Durante a prova:</strong>
+1. Dê uma olhada na prova inteira. Comece pelas questões mais fáceis.
+2. Não fique mais de 2 ou 3 minutos travado numa questão: marque e volte depois.
+3. Em cada questão de gramática, faça o <strong>checklist</strong>: Tem pronome relativo? (adjetiva: ache o antecedente e veja se tem vírgula). Tem conectivo de circunstância? (adverbial: classifique pelo <strong>sentido</strong>). A pergunta é sobre ligação ou retomada? (coesão sequencial ou referencial).
+4. Em múltipla escolha, elimine as alternativas erradas antes de escolher. Desconfie de palavras como "sempre", "nunca" e "todo" (<a href="https://concursos.estrategia.com/portal/questoes-de-interpretacao-de-texto-dez-dicas-para-nao-errar/">Estratégia</a>).
+5. Em questões de "explique" ou "reescreva", responda com frase completa e use os <strong>nomes do livro</strong> (restritiva, explicativa, concessiva, coesão referencial...).
+6. Guarde 5 a 10 minutos no final para revisar. Só troque uma resposta se achar um <strong>motivo concreto</strong>.</p></div></details></section>
+<p class="foot">Vídeos do YouTube escolhidos pelo título e pela descrição. Se algum não ajudar, use o outro do mesmo bloco ou o do SAS.<br><b>Boa prova!</b></p>
+</main>
+<script>
+{
+const CARDS=[
+[1,"Oração substantiva funciona como o quê?","Como um substantivo. Macete: troque a oração inteira por \"isso\"."],
+[1,"Quais são as conjunções integrantes?","que e se"],
+[1,"Predicativa vem depois de quê?","De um verbo de ligação na principal: \"O necessário é que...\""],
+[1,"Completiva nominal completa o quê?","Um nome (substantivo, adjetivo ou advérbio), sempre com preposição: \"a exigência de que...\""],
+[1,"Apositiva costuma vir depois de quê?","Dois-pontos: \"Só quero uma coisa: que...\""],
+[1,"Completiva nominal ou predicativa podem levar vírgula?","Nunca: são exigidas pela oração principal."],
+[1,"Substantiva reduzida: verbo em qual forma?","Infinitivo, sem conectivo: \"O importante é estudar.\""],
+[1,"\"Gostar de saber\" x \"necessidade de saber\"?","Verbo pede a preposição: objetiva indireta. Nome pede: completiva nominal."],
+[1,"\"Que\" integrante x \"que\" relativo?","Relativo retoma um substantivo (troca por \"o qual\"). Integrante não retoma nada (a oração troca por \"isso\")."],
+[2,"Quais são os 5 pronomes relativos?","que, o qual, cujo, onde, quem"],
+[2,"Oração adjetiva restritiva tem vírgula?","Não. Ela especifica o substantivo e é essencial."],
+[2,"Oração adjetiva explicativa tem vírgula?","Sim, fica entre vírgulas. É uma informação extra."],
+[2,"\"Cujo\" indica o quê? Leva artigo depois?","Indica posse. Nunca leva artigo depois (\"cujo pai\", nunca \"cujo o pai\")."],
+[2,"Qual é a função da oração adjetiva?","Adjunto adnominal (funciona como um adjetivo)."],
+[2,"\"Onde\" pode ser usado para quê?","Só para lugar. Para tempo, use \"em que\"."],
+[2,"Como saber se o \"que\" é pronome relativo?","Troque por \"o qual / a qual\". Se der certo, é relativo."],
+[3,"\"embora / mesmo que\" = ?","Concessiva"],
+[3,"\"tão… que / tanto… que\" = ?","Consecutiva"],
+[3,"\"à medida que / quanto mais… mais\" = ?","Proporcional"],
+[3,"\"conforme / segundo / de acordo com\" = ?","Conformativa"],
+[3,"\"para que / a fim de que\" = ?","Final"],
+[3,"\"se / caso / desde que\" = ?","Condicional"],
+[3,"\"quando / enquanto / logo que\" = ?","Temporal"],
+[3,"\"porque / já que\" = ?","Causal"],
+[3,"\"Como choveu, a coleta foi adiada.\" Que tipo?","Causal (= porque). O \"como\" causal vem no início."],
+[3,"Adverbial antes da principal: vírgula?","Obrigatória (regra do livro)."],
+[3,"Adverbial no meio da principal: vírgula?","Duas vírgulas, obrigatórias."],
+[3,"O que é oração reduzida?","Não tem conjunção; o verbo fica no infinitivo, gerúndio ou particípio."],
+[4,"Quais são os 6 tipos de coerência?","Semântica, sintática, temática, pragmática, estilística e genérica."],
+[4,"Quais são os 3 tipos de coesão?","Sequencial (liga ideias), referencial (retoma) e lexical (palavras do mesmo campo de sentido)."],
+[4,"\"mas\", \"porque\", \"portanto\" fazem que coesão?","Sequencial (ligam ideias)."],
+[4,"\"isso\", \"ele\", \"esse\" fazem que coesão?","Referencial (retomam algo já dito)."],
+[4,"Hiperônimo de \"maçã\"?","Fruta (palavra de sentido amplo)."],
+[4,"Figura de linguagem deixa o texto incoerente?","Não. Sentido figurado é coerente."],
+[4,"Texto com pouca coesão é sempre incoerente?","Não. Pode ser coerente pelo contexto (crônica \"Menino\")."]
+];
+const ADV=["temporal","causal","condicional","proporcional","final","concessiva","consecutiva","comparativa","conformativa"];
+const Q=[
+{d:1,t:"mc",q:"\"O fundamental é <b>que as empresas adotem medidas adequadas</b> para o transporte de animais.\" A oração destacada exerce a função de:",o:["complemento nominal","predicativo do sujeito","aposto","objeto direto"],a:1,e:"Vem depois do verbo de ligação \"é\" e a principal tem sujeito (\"O fundamental\"): <b>predicativa</b> (exercício de fixação do livro)."},
+{d:1,t:"mc",q:"\"Existe a exigência <b>de que as empresas adotem procedimentos adequados</b>.\" A oração destacada é substantiva:",o:["subjetiva","completiva nominal","apositiva","predicativa"],a:1,e:"Completa o nome \"exigência\" (exigência de quê?) e vem com preposição: <b>completiva nominal</b> (exemplo do livro)."},
+{d:1,t:"mc",q:"\"Os tutores querem uma coisa: <b>que seus animais viajem com segurança</b>.\" A oração destacada é:",o:["predicativa","completiva nominal","apositiva","adjetiva explicativa"],a:2,e:"Explica \"uma coisa\" e vem depois de dois-pontos: <b>apositiva</b>."},
+{d:1,t:"cls",q:"Classifique as orações substantivas destacadas:",i:["O problema é <b>que faltam regras claras</b>.","Tenho certeza <b>de que a lei será aprovada</b>.","Só peço isto: <b>que você leia o projeto</b>.","O texto destaca a responsabilidade <b>de garantir conforto aos animais</b>."],o:["predicativa","completiva nominal","apositiva"],a:[0,1,2,1],e:"Predicativa (depois de \"é\"), completiva nominal (certeza de quê?), apositiva (depois de dois-pontos), completiva nominal reduzida de infinitivo (exemplo do livro)."},
+{d:1,t:"mc",q:"Qual frase está pontuada corretamente?",o:["A população tem medo, de que a lei não seja cumprida.","A população tem medo de que a lei não seja cumprida.","A população, tem medo de que a lei não seja cumprida.","A população tem medo de, que a lei não seja cumprida."],a:1,e:"A completiva nominal é exigida pelo nome \"medo\": <b>nunca</b> se separa com vírgula."},
+{d:1,t:"vf",q:"Marque V ou F:",i:["Na oração substantiva, o \"que\" é conjunção integrante.","Em \"A lei que foi aprovada protege os animais\", o \"que\" é conjunção integrante.","A oração apositiva pode vir depois de dois-pontos.","Em \"O necessário é que haja regulamentação\", a oração destacada é predicativa."],a:[1,0,1,1],e:"V, F, V, V. Em \"A lei que foi aprovada\", o \"que\" retoma \"lei\" (troca por \"a qual\"): é <b>pronome relativo</b> (cap. 14)."},
+{d:1,t:"open",q:"Reescreva na forma <b>reduzida</b>: \"O ideal é que você estude todos os dias.\" Depois diga a função da oração.",e:"\"O ideal é <b>estudar</b> todos os dias.\" Continua <b>predicativa</b> (agora reduzida de infinitivo)."},
+{d:1,t:"open",q:"\"Os tutores gostaram <b>de saber do projeto</b>.\" (livro) Por que essa oração <b>não</b> é completiva nominal?",e:"Porque a preposição \"de\" é pedida pelo <b>verbo</b> \"gostar\" (gostar de), não por um nome. É <b>objetiva indireta</b> reduzida de infinitivo."},
+{d:2,t:"mc",q:"Em \"O movimento <b>que empurra a comida</b> se chama peristaltismo\", a oração destacada é:",o:["subordinada adverbial causal","subordinada adjetiva explicativa","subordinada adjetiva restritiva","subordinada adverbial final"],a:2,e:"Especifica <i>qual</i> movimento e não tem vírgulas: adjetiva <b>restritiva</b> (exemplo do livro)."},
+{d:2,t:"open",q:"\"As vilosidades, que permitem a passagem dos nutrientes para o sangue, revestem o intestino delgado.\"<br>a) A que palavra o \"que\" se refere?<br>b) A oração é restritiva ou explicativa? Por quê?",e:"a) <b>vilosidades</b>. b) <b>Explicativa</b>: está entre vírgulas e só acrescenta uma informação; se for retirada, ainda se sabe de quem se fala."},
+{d:2,t:"open",q:"\"Os pesquisadores visitaram a aldeia onde os indígenas extraíam o látex.\" A que palavra o pronome \"onde\" se refere?",e:"<b>aldeia</b>. \"Onde\" está certo porque se refere a um lugar."},
+{d:2,t:"mc",q:"Qual frase está de acordo com a norma-padrão?",o:["A seringueira, cuja a seiva vira borracha, é nativa da Amazônia.","A seringueira, cuja seiva vira borracha, é nativa da Amazônia.","A seringueira, que a seiva vira borracha, é nativa da Amazônia.","A seringueira, onde a seiva vira borracha, é nativa da Amazônia."],a:1,e:"\"Cuja\" indica posse e <b>não leva artigo</b> depois. \"Que a seiva\" é coloquial e \"onde\" só vale para lugar."},
+{d:2,t:"open",q:"Explique a diferença de sentido:<br>I. \"Os alunos que fizeram a pesquisa apresentaram o relatório.\"<br>II. \"Os alunos, que fizeram a pesquisa, apresentaram o relatório.\"",e:"<b>I</b> (restritiva): só <b>parte</b> dos alunos fez a pesquisa, e esses apresentaram. <b>II</b> (explicativa): <b>todos</b> os alunos fizeram a pesquisa e apresentaram."},
+{d:2,t:"vf",q:"Marque V ou F:",i:["A oração subordinada adjetiva tem a função de adjunto adnominal.","A oração adjetiva explicativa nunca vem entre vírgulas.","\"Quem\", como pronome relativo, refere-se a pessoas.","Em \"Espero que você venha\", o \"que\" é pronome relativo.","O pronome relativo \"onde\" deve ser usado para indicar lugar."],a:[1,0,1,0,1],e:"V, F, V, F, V. A explicativa <b>vem</b> entre vírgulas. Em \"Espero que você venha\" não dá para trocar por \"o qual\", então não é relativo."},
+{d:3,t:"cls",q:"Classifique as orações adverbiais destacadas:",i:["<b>À medida que as coletas avançam</b>, novas espécies são identificadas.","A biodiversidade é tão rica <b>que novas espécies são descobertas constantemente</b>.","<b>Caso chova</b>, a expedição será adiada.","Os cientistas usaram drones <b>para que a mata fosse mapeada</b>.","<b>Conforme mostra a pesquisa</b>, o látex já era usado pelos povos indígenas.","<b>Logo que a amostra chegou</b>, o laboratório começou a análise."],o:ADV,a:[3,6,2,4,8,0],e:"Proporcional, consecutiva, condicional, final, conformativa, temporal."},
+{d:3,t:"cls",q:"Qual é o sentido do \"como\" em cada frase?",i:["Como a trilha estava alagada, o grupo voltou.","O látex escorre como leite.","Como explicou a professora, a borracha é feita do látex."],o:["causa","comparação","conformidade"],a:[0,1,2],e:"Causa (= porque, no início da frase), comparação (= assim como), conformidade (= conforme)."},
+{d:3,t:"mc",q:"Em qual frase a pontuação está correta?",o:["Os pesquisadores, quando chegaram à aldeia conversaram com os mais velhos.","Quando chegaram à aldeia os pesquisadores conversaram com os mais velhos.","Os pesquisadores, quando chegaram à aldeia, conversaram com os mais velhos.","Os pesquisadores quando chegaram à aldeia, conversaram com os mais velhos."],a:2,e:"A adverbial está <b>no meio</b>: precisa de <b>duas</b> vírgulas. Antes da principal, o livro diz que a vírgula é obrigatória."},
+{d:3,t:"open",q:"\"<b>Terminada a pesquisa</b>, os alunos escreveram o relatório.\"<br>a) Qual é o sentido da oração destacada?<br>b) É desenvolvida ou reduzida? De quê?<br>c) Reescreva na forma desenvolvida.",e:"a) Temporal. b) Reduzida de <b>particípio</b>. c) \"Quando terminaram a pesquisa, os alunos escreveram o relatório.\""},
+{d:3,t:"open",q:"Junte numa só frase, usando um conectivo <b>concessivo</b>: \"O látex é muito útil. Poucas pessoas conhecem sua origem.\"",e:"\"<b>Embora o látex seja muito útil</b>, poucas pessoas conhecem sua origem.\" Repare no subjuntivo: <i>seja</i>."},
+{d:3,t:"mc",q:"Em \"<b>Quanto mais os cientistas pesquisam</b>, mais espécies descobrem\", a oração destacada exprime:",o:["causa","proporção","condição","finalidade"],a:1,e:"\"Quanto mais… mais\" é o conectivo <b>proporcional</b> do livro."},
+{d:3,t:"mc",q:"Em \"Você pode participar da expedição <b>desde que</b> leve repelente\", o conectivo pode ser trocado, sem mudar o sentido, por:",o:["embora","caso","porque","para que"],a:1,e:"Aqui \"desde que\" é <b>condicional</b> = \"caso\"."},
+{d:4,t:"vf",q:"Marque V ou F:",i:["Em \"Ela leu o livro, mas não gostou\", \"mas\" é coesão referencial.","Pronomes como \"ele\", \"isso\" e \"esse\" podem fazer coesão referencial.","\"Animal\" é hiperônimo de \"cachorro\".","A coesão lexical usa sinônimos, hiperônimos e hipônimos para manter o tema.","Todo texto com poucos conectivos é incoerente."],a:[0,1,1,1,0],e:"F, V, V, V, F. \"Mas\" <b>liga</b> ideias: coesão <b>sequencial</b>. Texto com pouca coesão pode ser coerente."},
+{d:4,t:"open",q:"\"Os pesquisadores queriam conhecer o comportamento do leitor brasileiro. <b>Para isso</b>, entrevistaram milhares de pessoas.\"<br>a) O que o \"isso\" retoma?<br>b) Que tipo de coesão ele faz?",e:"a) \"conhecer o comportamento do leitor brasileiro\". b) Coesão <b>referencial</b>."},
+{d:4,t:"cls",q:"\"O BookTok cresceu muito entre os jovens. <b>(a) Esse fenômeno</b> mudou o mercado de livros, <b>(b) porque</b> muitos livros antigos voltaram a vender. <b>(c) Eles</b> aparecem nas listas de mais vendidos.\" Classifique cada elemento:",i:["(a) Esse fenômeno","(b) porque","(c) Eles"],o:["sequencial","referencial","lexical"],a:[2,0,1],e:"(a) lexical: palavra de sentido geral que retoma \"BookTok\", como no livro. (b) sequencial: conectivo de causa. (c) referencial: pronome que retoma \"livros antigos\"."},
+{d:4,t:"open",q:"Complete com um hiperônimo:<br>a) \"Machado de Assis e José de Alencar são muito estudados. Esses ______ escreveram romances famosos.\"<br>b) \"Comprei maçãs, bananas e uvas. Essas ______ estavam maduras.\"<br>c) \"Usamos podcasts, vídeos e relatórios. Todos esses ______ ajudaram na pesquisa.\"",e:"a) autores / escritores. b) frutas. c) recursos / materiais."},
+{d:4,t:"mc",q:"\"A pesquisa investigou os hábitos de leitura dos alunos do 8º ano. Foram entrevistados 60 alunos. O time da escola ganhou o campeonato de futsal. A maioria prefere livros de aventura.\" Que coerência foi quebrada?",o:["semântica","temática","estilística","genérica"],a:1,e:"<b>Temática</b>: a frase do futsal não tem a ver com o tema do relatório."},
+{d:4,t:"mc",q:"Qual frase apresenta <b>incoerência</b>?",o:["Como estava com fome, almocei cedo.","Estava sem fome, por isso comi três pratos.","Embora estivesse cansado, terminei o trabalho.","Carrego nos ombros o peso do dia."],a:1,e:"Coerência <b>semântica</b> quebrada. A d) é figura de linguagem e <b>é coerente</b>."},
+{d:4,t:"cls",q:"Ligue cada problema ao tipo de coerência que ele quebra:",i:["\"Amanhã eu fui à biblioteca pesquisar.\"","Relatório escrito assim: \"A galera, tipo, amou ler, mano.\"","Uma receita sem ingredientes nem modo de preparo.","Explicar uma pesquisa para crianças de 6 anos com termos técnicos sem explicação."],o:["sintática","estilística","genérica","pragmática"],a:[0,1,2,3],e:"Sintática (tempo verbal), estilística (gíria em gênero formal), genérica (não respeita o gênero), pragmática (não serve ao público)."},
+{d:4,t:"open",q:"Reescreva sem repetições, usando os 3 tipos de coesão: \"Os jovens indicam livros. Os jovens comentam livros. Os livros ficam famosos.\"",e:"Modelo: \"Os jovens indicam livros e também <b>os</b> comentam nas redes. <b>Por isso</b>, <b>essas obras</b> ficam famosas.\" — \"os\" = referencial; \"e também\", \"Por isso\" = sequencial; \"essas obras\" = lexical."},
+{d:5,t:"open",q:"\"A pesquisa, que durou seis meses, mostrou que os jovens leem mais quando usam redes sociais.\"<br>a) Copie a oração adjetiva, diga o antecedente e classifique.<br>b) Copie a oração adverbial e classifique.<br>c) O \"que\" de \"mostrou que\" é pronome relativo?",e:"a) \"que durou seis meses\"; antecedente <b>pesquisa</b>; <b>explicativa</b>. b) \"quando usam redes sociais\": <b>temporal</b>. c) <b>Não</b>: não dá para trocar por \"a qual\"."},
+{d:5,t:"mc",q:"Em \"<b>Embora</b> o relatório fosse longo, os alunos <b>o</b> leram até o fim\", os destaques fazem, respectivamente, coesão:",o:["referencial e sequencial","sequencial e referencial","lexical e referencial","sequencial e lexical"],a:1,e:"\"Embora\" é conectivo: <b>sequencial</b>. \"O\" retoma \"o relatório\": <b>referencial</b>."},
+{d:5,t:"open",q:"Em \"O livro <b>que</b> eu li é ótimo\", que coesão o pronome relativo \"que\" faz? Que palavra ele retoma?",e:"Coesão <b>referencial</b>: retoma <b>livro</b>."},
+{d:5,t:"mc",q:"Em \"O livro <b>que</b> li mostra <b>que</b> a leitura cresce\", os dois \"que\" são, respectivamente:",o:["pronome relativo e conjunção integrante","conjunção integrante e pronome relativo","os dois pronomes relativos","os dois conjunções integrantes"],a:0,e:"O 1º retoma \"livro\" (o livro <i>o qual</i> li): <b>relativo</b>. O 2º introduz o que o livro mostra (mostra <i>isso</i>): <b>integrante</b>."}
+];
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Flashcards ---------- */
+let deck=[],fi=0,flipped=false,curDeck="1",ok=0;
+const fcEl=$("#fc-card"),fcF=$("#fc-front"),fcB=$("#fc-back"),fcP=$("#fc-prog");
+function setDeck(n){
+  curDeck=String(n);
+  document.querySelectorAll('#flashcards .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.deck===curDeck));
+  let ids=CARDS.map((c,i)=>i).filter(i=>curDeck==="all"||String(CARDS[i][0])===curDeck);
+  if(curDeck==="erros"){ids=store.get("fc-erros",[]);}
+  deck=ids.slice();fi=0;ok=0;showCard();
+}
+function showCard(){
+  flipped=false;fcEl.classList.remove("flip");
+  if(!deck.length){fcF.innerHTML=curDeck==="erros"?"Nenhum card no monte de erros. Mandou bem!":"Sem cards aqui.";fcB.textContent="";fcP.textContent="";$("#fc-act").hidden=true;return}
+  if(fi>=deck.length){fcF.innerHTML=`<b>Fim do monte!</b><br>Você acertou ${ok} de primeira.<br><small>Toque em outro monte ou repita este.</small>`;fcB.textContent="";fcP.textContent="";$("#fc-act").hidden=true;return}
+  const c=CARDS[deck[fi]];fcF.textContent=c[1];fcB.textContent=c[2];
+  fcP.textContent=`Card ${fi+1} de ${deck.length}`;$("#fc-act").hidden=true;
+}
+function flip(){if(!deck.length||fi>=deck.length)return;flipped=!flipped;fcEl.classList.toggle("flip",flipped);$("#fc-act").hidden=!flipped}
+fcEl.addEventListener("click",flip);
+fcEl.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+function mark(right){
+  const id=deck[fi];let er=store.get("fc-erros",[]);
+  if(right){ok++;er=er.filter(x=>x!==id)}else{if(!er.includes(id))er.push(id);deck.push(id)}
+  store.set("fc-erros",er);fi++;showCard();
+}
+$("#fc-ok").addEventListener("click",()=>mark(true));
+$("#fc-no").addEventListener("click",()=>mark(false));
+$("#fc-shuffle").addEventListener("click",()=>{for(let i=deck.length-1;i>fi;i--){const j=fi+Math.floor(Math.random()*(i-fi+1));[deck[i],deck[j]]=[deck[j],deck[i]]}showCard()});
+document.querySelectorAll('#flashcards .chip').forEach(c=>c.addEventListener("click",()=>setDeck(c.dataset.deck)));
+/* ---------- Exercícios ---------- */
+let qset=[],score={};
+function render(day){
+  document.querySelectorAll('#exercicios .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.day===String(day)));
+  qset=Q.map((q,i)=>i).filter(i=>day==="all"||String(Q[i].d)===String(day));
+  score={};
+  $("#ex-title").textContent=day==="all"?`Simulado completo: ${Q.length} questões`:(day==="5"?"Questões que misturam tudo":`Exercícios do Dia ${day}`);
+  $("#ex-list").innerHTML=qset.map((i,k)=>{
+    const q=Q[i];let body="";
+    if(q.t==="mc")body=`<div class="opts">${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-j="${j}">${String.fromCharCode(97+j)}) ${o}</button>`).join("")}</div>`;
+    if(q.t==="vf")body=q.i.map((it,j)=>`<div class="vf"><span>${it}</span><span class="vfb"><button class="opt sm" data-q="${i}" data-j="${j}" data-v="1">V</button><button class="opt sm" data-q="${i}" data-j="${j}" data-v="0">F</button></span></div>`).join("");
+    if(q.t==="cls")body=q.i.map((it,j)=>`<div class="vf"><span>${it}</span><select data-q="${i}" data-j="${j}" aria-label="Classificação"><option value="">escolha…</option>${q.o.map((o,m)=>`<option value="${m}">${o}</option>`).join("")}</select></div>`).join("")+`<button class="btn check" data-q="${i}">Conferir</button>`;
+    if(q.t==="open")body=`<textarea rows="3" placeholder="Escreva sua resposta aqui (ou no caderno)"></textarea><button class="btn reveal" data-q="${i}">Ver resposta</button>`;
+    return `<article class="q" id="q${i}"><h3>Questão ${i+1}</h3><p>${q.q}</p>${body}<div class="fb" hidden></div></article>`}).join("");
+  updScore();
+}
+function fb(i,html,good){const el=$("#q"+i+" .fb");el.hidden=false;el.className="fb "+(good===true?"good":good===false?"bad":"");el.innerHTML=html}
+function updScore(){const n=qset.length,done=Object.keys(score).length,c=Object.values(score).filter(Boolean).length;$("#ex-score").textContent=`${done} de ${n} respondidas · ${c} certas`}
+$("#ex-list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const i=+b.dataset.q,q=Q[i];
+  if(q.t==="mc"&&b.classList.contains("opt")){
+    if(i in score)return;const j=+b.dataset.j,good=j===q.a;score[i]=good;
+    b.parentNode.querySelectorAll(".opt").forEach((o,k)=>{o.disabled=true;if(k===q.a)o.classList.add("right");});if(!good)b.classList.add("wrong");
+    fb(i,(good?"<b>Isso!</b> ":"<b>Quase.</b> ")+q.e,good);updScore();
+  }
+  if(q.t==="vf"&&b.classList.contains("opt")){
+    const j=+b.dataset.j,row=b.parentNode;row.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    const art=$("#q"+i),sel=[...art.querySelectorAll(".vfb")].map(r=>r.querySelector(".sel"));
+    if(sel.every(Boolean)&&!(i in score)){
+      let all=true;sel.forEach((s,k)=>{const v=+s.dataset.v,good=v===q.a[k];all=all&&good;s.classList.add(good?"right":"wrong");s.parentNode.querySelectorAll("button").forEach(x=>x.disabled=true)});
+      score[i]=all;fb(i,(all?"<b>Tudo certo!</b> ":"<b>Confira:</b> ")+q.e,all);updScore();
+    }
+  }
+  if(b.classList.contains("check")){
+    if(i in score)return;const ss=[...$("#q"+i).querySelectorAll("select")];
+    if(ss.some(s=>s.value==="")){fb(i,"Escolha uma opção em cada item.",null);return}
+    let all=true;ss.forEach((s,k)=>{const good=+s.value===q.a[k];all=all&&good;s.classList.add(good?"right":"wrong");s.disabled=true});
+    b.disabled=true;score[i]=all;fb(i,(all?"<b>Tudo certo!</b> ":"<b>Resposta:</b> ")+q.e,all);updScore();
+  }
+  if(b.classList.contains("reveal")){
+    b.hidden=true;fb(i,`<b>Resposta:</b> ${q.e}<div class="self">Você acertou? <button class="btn sm" data-q="${i}" data-self="1">Acertei</button> <button class="btn sm ghost" data-q="${i}" data-self="0">Errei</button></div>`,null);
+  }
+  if(b.dataset.self!==undefined){score[i]=b.dataset.self==="1";b.parentNode.innerHTML=score[i]?"Boa! Marcado como certo.":"Ok, marcado como erro: faça um flashcard dessa.";updScore()}
+});
+document.querySelectorAll('#exercicios .chip').forEach(c=>c.addEventListener("click",()=>render(c.dataset.day)));
+/* ---------- Rotas por #hash ---------- */
+function route(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^flashcards-dia-(\d)$/))){setDeck(m[1]);$("#flashcards").scrollIntoView()}
+  else if(h==="flashcards-erros"){setDeck("erros");$("#flashcards").scrollIntoView()}
+  else if((m=h.match(/^exercicios-dia-(\d)$/))){render(m[1]);$("#exercicios").scrollIntoView()}
+  else if(h==="simulado-interativo"){render("all");$("#exercicios").scrollIntoView()}
+  else{const el=document.getElementById(h);if(el&&el.tagName==="DETAILS")el.open=true}
+}
+setDeck("1");render("1");
+window.addEventListener("hashchange",route);route();
+}
+{
+const M={
+subs:[["Uma oração substantiva pode ser trocada por qual palavra?",["isso","ele","lá"],0,"\"Isso\": a oração inteira funciona como um substantivo."],
+["Quais são as conjunções integrantes?",["que e se","porque e embora","quando e enquanto"],0,"\"Que\" e \"se\" introduzem as orações substantivas."],
+["\"O problema é que choveu.\" A oração \"que choveu\" é:",["predicativa","completiva nominal","apositiva"],0,"Predicativa: vem depois do verbo de ligação \"é\"."]],
+subsx:[["\"Tenho medo de que chova.\" A oração destacada é:",["completiva nominal","predicativa","apositiva"],0,"Completa o nome \"medo\" (medo de quê?), com preposição."],
+["\"Desejo só isto: que você passe.\" A oração depois dos dois-pontos é:",["predicativa","apositiva","completiva nominal"],1,"Apositiva: explica \"isto\"."],
+["Qual frase está pontuada corretamente?",["Tenho certeza, de que vou passar.","Tenho certeza de que vou passar."],1,"Completiva nominal não se separa com vírgula."]],
+base:[["Quantas orações há em \"Quando cheguei, todos já tinham saído\"?",["1","2","3"],1,"2 orações: \"cheguei\" e \"tinham saído\" (locução verbal conta como um verbo só)."],
+["\"O estômago digere a comida.\" é um período:",["simples","composto"],0,"Simples: só 1 verbo (digere)."],
+["Em \"O aluno que estuda passa\", qual é a oração principal?",["que estuda","O aluno passa","O aluno que estuda"],1,"\"O aluno passa\" é a principal; \"que estuda\" depende dela."]],
+adj:[["A oração subordinada adjetiva funciona como um:",["advérbio","adjetivo","substantivo"],1,"Adjetivo: caracteriza um substantivo (adjunto adnominal)."],
+["Em \"O livro que comprei é ótimo\", o antecedente do \"que\" é:",["comprei","livro","ótimo"],1,"\"Livro\": é a palavra que o \"que\" retoma."],
+["Qual pronome relativo indica posse?",["onde","quem","cujo"],2,"\"Cujo\" indica posse: \"a árvore cuja seiva...\"."]],
+adjx:[["\"Meu pai, que é médico, viajou.\" A oração destacada é:",["restritiva","explicativa"],1,"Explicativa: está entre vírgulas e \"meu pai\" já é único."],
+["\"Os carros que estavam na garagem foram lavados.\" Isso quer dizer que:",["todos os carros foram lavados","só os carros da garagem foram lavados"],1,"Restritiva (sem vírgula): especifica quais carros."],
+["Complete: \"A cidade ___ nasci é pequena.\"",["onde","cuja","quem"],0,"\"Onde\", porque cidade é lugar (também vale \"em que\")."]],
+adv:[["\"Embora estivesse cansado, ele treinou.\"",["causal","concessiva","final"],1,"Concessiva: quebra de expectativa (embora)."],
+["\"Saímos cedo para que não pegássemos trânsito.\"",["final","temporal","condicional"],0,"Final: indica finalidade (para que)."],
+["\"Ela falou tão baixo que ninguém ouviu.\"",["comparativa","consecutiva","causal"],1,"Consecutiva: tão… que = consequência."]],
+advt:[["\"Ao terminar a prova, saí da sala.\" A oração destacada é reduzida de:",["infinitivo","gerúndio","particípio"],0,"Infinitivo: \"terminar\" (= quando terminei)."],
+["\"Fiz o bolo como a receita mandava.\" O \"como\" indica:",["causa","comparação","conformidade"],2,"Conformidade: = conforme a receita mandava."],
+["Qual frase está pontuada como o livro ensina?",["Se chover cancelaremos o jogo.","Se chover, cancelaremos o jogo.","Se, chover cancelaremos o jogo."],1,"Adverbial antes da principal: vírgula obrigatória (regra do livro)."]],
+advx:[["\"À medida que estudava, aprendia mais.\"",["temporal","proporcional","conformativa"],1,"Proporcional: à medida que."],
+["\"Caso você precise, me ligue.\"",["condicional","causal","concessiva"],0,"Condicional: caso = se."],
+["\"Já que estava chovendo, ficamos em casa.\"",["causal","final","consecutiva"],0,"Causal: já que = porque."]],
+coer:[["Coerência é:",["as palavras que ligam o texto","o sentido lógico do texto","a pontuação do texto"],1,"Coerência = sentido/lógica. As palavras de ligação são a coesão."],
+["\"Ontem eu irei ao cinema.\" quebra a coerência:",["temática","sintática","genérica"],1,"Sintática: o tempo verbal (irei) não combina com \"ontem\"."],
+["\"O tempo voa quando estamos felizes.\" Essa frase é:",["incoerente, porque o tempo não voa","coerente, porque é sentido figurado"],1,"Figura de linguagem não deixa o texto incoerente."]],
+coes:[["\"Comprei um celular. Ele é muito rápido.\" \"Ele\" faz coesão:",["referencial","sequencial","lexical"],0,"Referencial: o pronome retoma \"celular\"."],
+["\"Estudei muito, portanto passei.\" \"Portanto\" faz coesão:",["referencial","sequencial","lexical"],1,"Sequencial: liga as ideias (conclusão)."],
+["\"Vi um cachorro na rua. O animal estava com fome.\" \"Animal\" é:",["hipônimo de cachorro","hiperônimo de cachorro","um pronome"],1,"Hiperônimo (sentido amplo): coesão lexical."]]
+};
+document.querySelectorAll('.miniq').forEach(box=>{
+  const qs=M[box.dataset.k]||[];
+  box.innerHTML=qs.map((q,i)=>`<div class="mq" data-a="${q[2]}"><p><b>${i+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" hidden>${q[3]}</div></div>`).join('')+'<p class="mscore" aria-live="polite"></p>';
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.opt');if(!b)return;const mq=b.closest('.mq');if(mq.dataset.done)return;
+    const a=+mq.dataset.a,j=+b.dataset.j,good=a===j;mq.dataset.done=good?'1':'0';
+    mq.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===a)o.classList.add('right')});if(!good)b.classList.add('wrong');
+    const f=mq.querySelector('.fb');f.hidden=false;f.classList.add(good?'good':'bad');f.innerHTML=(good?'<b>Isso!</b> ':'<b>Quase.</b> ')+f.innerHTML;
+    const all=[...box.querySelectorAll('.mq')],done=all.filter(x=>x.dataset.done);
+    if(done.length===all.length){const c=done.filter(x=>x.dataset.done==='1').length;box.querySelector('.mscore').textContent=c===all.length?`${c} de ${all.length}: você entendeu o vídeo!`:`${c} de ${all.length}: reveja a parte do vídeo e a explicação do dia sobre o que errou.`}
+  });
+});
+}
+
+</script>
+</body>
+</html>
